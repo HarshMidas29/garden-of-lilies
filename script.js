@@ -366,6 +366,9 @@ const GARDEN_CONFIG = {
     if (!gate || !enterBtn) return;
 
     enterBtn.addEventListener("click", () => {
+      // Autoplay garden music immediately inside the entry click gesture
+      startGardenMusic();
+
       gate.classList.add("is-entering");
       document.body.classList.remove("is-gated");
 
@@ -629,8 +632,208 @@ const GARDEN_CONFIG = {
   }
 
   /* ------------------------------------------------------------------------
-     10. Music Player (Graceful Missing-File Handling, No Autoplay)
+     9b. Make a Wish & Blow Out Candles
      ------------------------------------------------------------------------ */
+  function initWishCandles() {
+    const candles = Array.from(document.querySelectorAll(".wish-candle"));
+    const statusEl = document.getElementById("wish-status");
+    const blessingEl = document.getElementById("wish-blessing");
+    const blowAllBtn = document.getElementById("blow-all-btn");
+    const relightBtn = document.getElementById("relight-candles-btn");
+
+    if (!candles.length || !statusEl || !blessingEl || !blowAllBtn || !relightBtn) return;
+
+    let wishGranted = false;
+
+    const updateWishState = () => {
+      const remaining = candles.filter((c) => !c.classList.contains("is-out")).length;
+      if (remaining === 0) {
+        statusEl.textContent = "All 5 candles blown out — your wish is in the garden.";
+        blessingEl.hidden = false;
+        blowAllBtn.hidden = true;
+        relightBtn.hidden = false;
+
+        if (!wishGranted) {
+          wishGranted = true;
+          if (!prefersReducedMotion.matches) {
+            triggerPetalBurst(14);
+          }
+        }
+      } else {
+        wishGranted = false;
+        statusEl.textContent =
+          remaining === 1
+            ? "1 candle glowing — tap it to complete your wish."
+            : `${remaining} candles glowing — tap a candle or blow them all out.`;
+        blessingEl.hidden = true;
+        blowAllBtn.hidden = false;
+        relightBtn.hidden = true;
+      }
+    };
+
+    const blowCandle = (candle) => {
+      if (candle.classList.contains("is-out")) return;
+      candle.classList.add("is-out");
+      candle.setAttribute("aria-pressed", "true");
+      updateWishState();
+    };
+
+    candles.forEach((candle) => {
+      candle.addEventListener("click", () => blowCandle(candle));
+    });
+
+    blowAllBtn.addEventListener("click", () => {
+      const lit = candles.filter((c) => !c.classList.contains("is-out"));
+      lit.forEach((candle, idx) => {
+        window.setTimeout(() => blowCandle(candle), idx * 110);
+      });
+    });
+
+    relightBtn.addEventListener("click", () => {
+      candles.forEach((candle) => {
+        candle.classList.remove("is-out");
+        candle.setAttribute("aria-pressed", "false");
+      });
+      updateWishState();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9c. Interactive Lily Garden Patch (25 Taps to Bloom)
+     ------------------------------------------------------------------------ */
+  function initLilyPatch() {
+    const patchBtn = document.getElementById("lily-patch-btn");
+    const svg = document.getElementById("patch-lily-svg");
+    const sparkles = document.getElementById("patch-sparkles-layer");
+    const countEl = document.getElementById("patch-count");
+    const stageLabelEl = document.getElementById("patch-stage-label");
+    const progressBar = document.getElementById("patch-progressbar");
+    const progressFill = document.getElementById("patch-progress-fill");
+    const statusText = document.getElementById("patch-status-text");
+    const ctaPill = document.getElementById("patch-tap-cta");
+    const bloomNote = document.getElementById("patch-bloom-note");
+    const resetBtn = document.getElementById("patch-reset-btn");
+
+    if (!patchBtn || !svg || !countEl || !stageLabelEl || !progressBar || !progressFill || !statusText || !bloomNote || !resetBtn) {
+      return;
+    }
+
+    const TARGET_TAPS = 25;
+    let taps = 0;
+
+    const getStageInfo = (value) => {
+      if (value === 0) {
+        return {
+          stage: "0",
+          label: "A tiny seed awaits",
+          status: "Tap the patch to give your lily sunlight and water."
+        };
+      }
+      if (value <= 4) {
+        return {
+          stage: "1",
+          label: "A tender sprout",
+          status: `${TARGET_TAPS - value} more taps — a tiny green shoot peeks through the soil...`
+        };
+      }
+      if (value <= 10) {
+        return {
+          stage: "2",
+          label: "Reaching for sunlight",
+          status: `${TARGET_TAPS - value} more taps — the stem rises and sage leaves unfurl.`
+        };
+      }
+      if (value <= 17) {
+        return {
+          stage: "3",
+          label: "A blush bud forms",
+          status: `${TARGET_TAPS - value} more taps — a delicate lily bud is taking shape.`
+        };
+      }
+      if (value < TARGET_TAPS) {
+        return {
+          stage: "4",
+          label: "Ready to open",
+          status: `Just ${TARGET_TAPS - value} more ${TARGET_TAPS - value === 1 ? "tap" : "taps"} — the petals are glowing...`
+        };
+      }
+      return {
+        stage: "5",
+        label: "In full bloom",
+        status: "25 / 25 — Your white lily has bloomed!"
+      };
+    };
+
+    const spawnTapSparkle = (event) => {
+      if (!sparkles || prefersReducedMotion.matches) return;
+      const pop = document.createElement("span");
+      pop.className = "patch-tap-pop";
+      pop.textContent = taps === TARGET_TAPS ? "Bloom!" : "+1";
+
+      const rect = patchBtn.getBoundingClientRect();
+      const hasCoords = typeof event.clientX === "number" && event.clientX > 0;
+      const x = hasCoords ? event.clientX - rect.left : rect.width * (0.35 + Math.random() * 0.3);
+      const y = hasCoords ? event.clientY - rect.top : rect.height * (0.35 + Math.random() * 0.25);
+
+      pop.style.left = `${x}px`;
+      pop.style.top = `${y}px`;
+      sparkles.appendChild(pop);
+      window.setTimeout(() => pop.remove(), 880);
+    };
+
+    const renderPatchState = () => {
+      const info = getStageInfo(taps);
+      svg.setAttribute("data-stage", info.stage);
+      countEl.textContent = `${taps} / ${TARGET_TAPS}`;
+      stageLabelEl.textContent = info.label;
+      statusText.textContent = info.status;
+      progressBar.setAttribute("aria-valuenow", String(taps));
+      progressFill.style.width = `${(taps / TARGET_TAPS) * 100}%`;
+      patchBtn.setAttribute(
+        "aria-label",
+        taps >= TARGET_TAPS
+          ? "Your white lily is in full bloom, 25 of 25 taps"
+          : `Tap garden patch to grow your lily, ${taps} of ${TARGET_TAPS} taps`
+      );
+
+      const isBloomed = taps >= TARGET_TAPS;
+      bloomNote.hidden = !isBloomed;
+      if (ctaPill) {
+        ctaPill.textContent = isBloomed ? "Your lily bloomed" : "Tap here to nurture";
+      }
+    };
+
+    patchBtn.addEventListener("click", (event) => {
+      if (taps >= TARGET_TAPS) return;
+
+      taps += 1;
+      patchBtn.classList.remove("is-pulsing");
+      void patchBtn.offsetWidth;
+      patchBtn.classList.add("is-pulsing");
+      window.setTimeout(() => patchBtn.classList.remove("is-pulsing"), 190);
+
+      spawnTapSparkle(event);
+      renderPatchState();
+
+      if (taps === TARGET_TAPS && !prefersReducedMotion.matches) {
+        triggerPetalBurst(18);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      taps = 0;
+      renderPatchState();
+      patchBtn.focus();
+    });
+
+    renderPatchState();
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Music Player (Autoplays on Entry, Graceful Missing-File Handling)
+     ------------------------------------------------------------------------ */
+  let startGardenMusic = () => {};
+
   function initMusicPlayer() {
     const player = document.getElementById("music-player");
     const audio = document.getElementById("garden-audio");
@@ -650,35 +853,48 @@ const GARDEN_CONFIG = {
       playBtn.setAttribute("aria-pressed", "false");
     };
 
+    const setPlayingUI = (playing) => {
+      player.classList.toggle("is-playing", playing);
+      playBtn.setAttribute("aria-pressed", String(playing));
+      playBtn.setAttribute("aria-label", playing ? "Pause garden music" : "Play garden music");
+    };
+
+    const attemptPlay = async () => {
+      if (player.classList.contains("is-missing")) return;
+      try {
+        await audio.play();
+        setPlayingUI(true);
+      } catch {
+        if (audio.error) {
+          markMissing();
+        } else {
+          setPlayingUI(false);
+        }
+      }
+    };
+
+    startGardenMusic = () => {
+      if (audio.paused) {
+        attemptPlay();
+      }
+    };
+
     const sourceEl = audio.querySelector("source");
     sourceEl?.addEventListener("error", markMissing);
     audio.addEventListener("error", markMissing);
 
-    playBtn.addEventListener("click", async () => {
+    playBtn.addEventListener("click", () => {
       if (player.classList.contains("is-missing")) return;
 
       if (audio.paused) {
-        try {
-          await audio.play();
-          player.classList.add("is-playing");
-          playBtn.setAttribute("aria-pressed", "true");
-          playBtn.setAttribute("aria-label", "Pause garden music");
-        } catch {
-          markMissing();
-        }
+        attemptPlay();
       } else {
         audio.pause();
-        player.classList.remove("is-playing");
-        playBtn.setAttribute("aria-pressed", "false");
-        playBtn.setAttribute("aria-label", "Play garden music");
+        setPlayingUI(false);
       }
     });
 
-    audio.addEventListener("ended", () => {
-      player.classList.remove("is-playing");
-      playBtn.setAttribute("aria-pressed", "false");
-      playBtn.setAttribute("aria-label", "Play garden music");
-    });
+    audio.addEventListener("ended", () => setPlayingUI(false));
 
     volumeSlider.addEventListener("input", () => {
       const value = Number(volumeSlider.value);
@@ -808,6 +1024,8 @@ const GARDEN_CONFIG = {
     initLightbox();
     initEnvelope();
     initSurprises();
+    initWishCandles();
+    initLilyPatch();
     initMusicPlayer();
     initNavigationAndScroll();
     observeReveals();

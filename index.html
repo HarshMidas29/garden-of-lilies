@@ -451,6 +451,262 @@
       </div>
     </section>
 
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         MAKE A BIRTHDAY WISH & BLOW OUT THE CANDLES
+         ======================================================= -->
+    <section class="wish-section" id="wish-candles" aria-labelledby="wish-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">A Quiet Moment</p>
+          <h2 class="section-title" id="wish-heading">Make a Birthday Wish</h2>
+          <p class="section-intro">
+            Close your eyes, whisper a wish in your heart, and tap each candle to blow it out—or blow them all out together.
+          </p>
+        </header>
+
+        <div class="wish-stage reveal" id="wish-stage">
+          <div class="cake-scene" aria-label="Birthday cake with five lit candles">
+            <!-- Five Interactive Candles -->
+            <div class="candles-row" id="candles-row">
+              <button type="button" class="wish-candle" data-candle="0" aria-label="Blow out candle 1" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true">
+                  <span class="candle-flame__glow"></span>
+                  <span class="candle-flame__core"></span>
+                </span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-wax candle-wax--rose" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="wish-candle" data-candle="1" aria-label="Blow out candle 2" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true">
+                  <span class="candle-flame__glow"></span>
+                  <span class="candle-flame__core"></span>
+                </span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-wax candle-wax--ivory" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="wish-candle wish-candle--tall" data-candle="2" aria-label="Blow out candle 3" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true">
+                  <span class="candle-flame__glow"></span>
+                  <span class="candle-flame__core"></span>
+                </span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-wax candle-wax--gold" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="wish-candle" data-candle="3" aria-label="Blow out candle 4" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true">
+                  <span class="candle-flame__glow"></span>
+                  <span class="candle-flame__core"></span>
+                </span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-wax candle-wax--ivory" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="wish-candle" data-candle="4" aria-label="Blow out candle 5" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true">
+                  <span class="candle-flame__glow"></span>
+                  <span class="candle-flame__core"></span>
+                </span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-wax candle-wax--rose" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Frosted Botanical Cake Tiers -->
+            <div class="cake-body" aria-hidden="true">
+              <div class="cake-tier cake-tier--top">
+                <span class="cake-icing-drip"></span>
+                <svg class="cake-lily-garland" viewBox="0 0 180 34" width="170" height="32" fill="none">
+                  <path d="M18 18c22 8 48 8 72 0 24 8 50 8 72 0" stroke="#A8B6A0" stroke-width="1.3" stroke-linecap="round"/>
+                  <circle cx="54" cy="20" r="4" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1"/>
+                  <circle cx="90" cy="18" r="5" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.1"/>
+                  <circle cx="90" cy="18" r="1.6" fill="#D8B878"/>
+                  <circle cx="126" cy="20" r="4" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1"/>
+                </svg>
+              </div>
+              <div class="cake-tier cake-tier--base">
+                <span class="cake-icing-drip cake-icing-drip--wide"></span>
+                <span class="cake-plaque">For My Lily</span>
+              </div>
+              <div class="cake-stand">
+                <span class="cake-stand__plate"></span>
+                <span class="cake-stand__stem"></span>
+                <span class="cake-stand__foot"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wish-controls">
+            <p class="wish-status" id="wish-status" aria-live="polite">
+              5 candles glowing — tap a candle or blow them all out.
+            </p>
+
+            <div class="wish-blessing" id="wish-blessing" hidden>
+              <p class="wish-blessing__quote">
+                “Your wish has been tucked safely into the garden, Arundathi. May every dream you whispered tonight bloom into reality.”
+              </p>
+            </div>
+
+            <div class="wish-actions">
+              <button type="button" class="btn-primary-romantic" id="blow-all-btn">
+                Make a Wish &amp; Blow Out Candles
+              </button>
+              <button type="button" class="btn-letter-fold" id="relight-candles-btn" hidden>
+                Relight Candles
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         INTERACTIVE LILY GARDEN PATCH (25 TAPS TO BLOOM)
+         ======================================================= -->
+    <section class="patch-section" id="lily-patch" aria-labelledby="patch-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Nurture a Bloom</p>
+          <h2 class="section-title" id="patch-heading">A Little Patch Just for You</h2>
+          <p class="section-intro">
+            Tap the garden patch 25 times to water the soil, coax the leaves upward, and watch a white lily bloom in your garden.
+          </p>
+        </header>
+
+        <div class="patch-card reveal" id="patch-card">
+          <button
+            type="button"
+            class="lily-patch-bed"
+            id="lily-patch-btn"
+            aria-label="Tap garden patch to grow your lily, 0 of 25 taps"
+          >
+            <span class="patch-sparkles-layer" id="patch-sparkles-layer" aria-hidden="true"></span>
+
+            <!-- Multi-Stage Botanical Lily SVG -->
+            <svg class="patch-lily-svg" id="patch-lily-svg" viewBox="0 0 260 260" width="250" height="250" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="bloomHalo" cx="50%" cy="34%" r="48%">
+                  <stop offset="0%" stop-color="#FFF9F2" stop-opacity="0.95"/>
+                  <stop offset="55%" stop-color="#F5DDE2" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#FFF9F2" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Sunlit halo on full bloom -->
+              <circle class="patch-halo" cx="130" cy="88" r="82" fill="url(#bloomHalo)"/>
+
+              <!-- Stage 2+: Main Stem -->
+              <path class="patch-stem" d="M130 218 C130 185 127 148 130 104" stroke="#7E9276" stroke-width="3.2" stroke-linecap="round"/>
+
+              <!-- Stage 1: Tiny Sprout -->
+              <g class="patch-sprout">
+                <path d="M130 218 C130 202 128 194 130 188" stroke="#8FA485" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M130 196 C121 187 112 190 112 197 C119 201 126 199 130 196Z" fill="#A8B6A0"/>
+                <path d="M130 194 C139 185 148 188 148 195 C141 199 134 197 130 194Z" fill="#A8B6A0"/>
+              </g>
+
+              <!-- Stage 2: Lower & Mid Sage Leaves -->
+              <g class="patch-leaves-lower">
+                <path d="M129 188 C104 174 82 178 72 194 C94 202 116 198 129 188Z" fill="#A8B6A0" fill-opacity="0.82" stroke="#7E9276" stroke-width="1"/>
+                <path d="M130 172 C156 156 178 160 188 176 C166 184 144 180 130 172Z" fill="#A8B6A0" fill-opacity="0.82" stroke="#7E9276" stroke-width="1"/>
+              </g>
+
+              <!-- Stage 3: Upper Leaves -->
+              <g class="patch-leaves-upper">
+                <path d="M129 144 C105 128 88 134 82 148 C102 154 118 152 129 144Z" fill="#B5C3AD" stroke="#7E9276" stroke-width="1"/>
+                <path d="M130 132 C152 118 170 124 174 138 C156 144 140 140 130 132Z" fill="#B5C3AD" stroke="#7E9276" stroke-width="1"/>
+              </g>
+
+              <!-- Stage 3 & 4: Closed / Swelling Blush Lily Bud -->
+              <g class="patch-bud">
+                <path d="M130 68 C140 84 140 100 130 108 C120 100 120 84 130 68Z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.4"/>
+                <path d="M130 72 C134 86 134 99 130 106 C126 99 126 86 130 72Z" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Stage 5 (25 taps): Radiant Full White Lily Bloom -->
+              <g class="patch-bloom">
+                <!-- Back petals -->
+                <path d="M130 98 C100 66 76 62 66 78 C84 96 108 104 130 98Z" fill="#FAF0F2" stroke="#D89AA7" stroke-width="1.4"/>
+                <path d="M130 98 C160 66 184 62 194 78 C176 96 152 104 130 98Z" fill="#FAF0F2" stroke="#D89AA7" stroke-width="1.4"/>
+                <!-- Top petal -->
+                <path d="M130 34 C144 60 142 82 130 98 C118 82 116 60 130 34Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                <!-- Side white petals -->
+                <path d="M130 98 C96 86 68 94 60 112 C86 122 112 116 130 98Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                <path d="M130 98 C164 86 192 94 200 112 C174 122 148 116 130 98Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                <!-- Lower blush-tinted petals -->
+                <path d="M130 100 C104 118 94 140 108 152 C126 140 132 122 130 100Z" fill="#FFFDF9" stroke="#D89AA7" stroke-width="1.4"/>
+                <path d="M130 100 C156 118 166 140 152 152 C134 140 128 122 130 100Z" fill="#FFFDF9" stroke="#D89AA7" stroke-width="1.4"/>
+                <!-- Stamens & Golden Center -->
+                <path d="M130 98 L120 78M130 98 L130 74M130 98 L140 78" stroke="#A8B6A0" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="120" cy="77" r="2.2" fill="#D8B878"/>
+                <circle cx="130" cy="73" r="2.4" fill="#D8B878"/>
+                <circle cx="140" cy="77" r="2.2" fill="#D8B878"/>
+                <circle cx="130" cy="98" r="4" fill="#D8B878"/>
+              </g>
+
+              <!-- Warm Garden Soil Bed -->
+              <path d="M52 224 Q95 208 130 214 Q168 208 208 224 Q175 238 130 238 Q85 238 52 224Z" fill="#8B736A"/>
+              <path d="M68 224 Q102 214 130 218 Q158 214 192 224" stroke="#51433F" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Stage 0: Resting Seed -->
+              <ellipse class="patch-seed" cx="130" cy="218" rx="7" ry="4.5" fill="#D8B878" stroke="#51433F" stroke-opacity="0.4" stroke-width="1"/>
+            </svg>
+
+            <span class="patch-tap-cta" id="patch-tap-cta">Tap here to nurture</span>
+          </button>
+
+          <div class="patch-meter-wrap">
+            <div class="patch-progress-meta">
+              <span class="patch-count" id="patch-count">0 / 25</span>
+              <span class="patch-stage-label" id="patch-stage-label">A tiny seed awaits</span>
+            </div>
+            <div class="patch-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="patch-progressbar">
+              <div class="patch-progress-fill" id="patch-progress-fill"></div>
+            </div>
+            <p class="patch-status-text" id="patch-status-text" aria-live="polite">
+              Tap the patch to give your lily sunlight and water.
+            </p>
+            <div class="patch-bloom-note" id="patch-bloom-note" hidden>
+              <p>
+                “Just like this lily, everything in my life blooms brighter with you in it. Happy Birthday, Arundathi.”
+              </p>
+              <button type="button" class="btn-letter-fold" id="patch-reset-btn">
+                Plant Another Lily
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- =======================================================
          SECTION 7: OUR NEXT CHAPTER
          ======================================================= -->
@@ -597,7 +853,7 @@
        FLOATING MUSIC PLAYER (assets/music/our-song.mp3)
        ========================================================= -->
   <aside class="music-player" id="music-player" aria-label="Garden music player">
-    <audio id="garden-audio" preload="metadata">
+    <audio id="garden-audio" preload="auto" loop>
       <source src="assets/music/our-song.mp3" type="audio/mpeg">
     </audio>
 
