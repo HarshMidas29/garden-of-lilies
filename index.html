@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Garden of Lilies for My Lily — A personal birthday garden and letter dedicated to Arundathi.">
+  <meta name="theme-color" content="#FFF9F2">
+  <title>A Garden of Lilies for My Lily</title>
+
+  <!-- Google Fonts with graceful local serif/script/sans fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Inline lily favicon (relative, zero external dependencies) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF9F2' stroke='%23D8B878' stroke-width='2'/%3E%3Cpath d='M32 10c4 10 3 18 0 23-3-5-4-13 0-23z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 33c-8-4-17-3-21 3 8 3 15 2 21-3z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 33c8-4 17-3 21 3-8 3-15 2-21-3z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 34c-6 6-9 14-5 19 5-4 7-11 5-19z' fill='%23F5DDE2' stroke='%23D89AA7' stroke-width='1.4'/%3E%3Cpath d='M32 34c6 6 9 14 5 19-5-4-7-11-5-19z' fill='%23F5DDE2' stroke='%23D89AA7' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='33' r='2.5' fill='%23D8B878'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-gated">
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to the garden</a>
+
+  <!-- Subtle Floating Petals Layer -->
+  <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Desktop Subtle Cursor Petal Trail Layer -->
+  <div class="cursor-trail-layer" id="cursor-trail-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SECTION 1: THE WELCOME EXPERIENCE
+       ========================================================= -->
+  <section class="welcome-gate" id="welcome-gate" aria-label="Welcome to Arundathi's Birthday Garden">
+    <div class="welcome-backdrop" aria-hidden="true">
+      <div class="sunlight-orb sunlight-orb--one"></div>
+      <div class="sunlight-orb sunlight-orb--two"></div>
+    </div>
+
+    <div class="welcome-card">
+      <div class="welcome-botanical" aria-hidden="true">
+        <div class="welcome-halo"></div>
+        <img
+          src="assets/images/lily-decoration.png"
+          alt=""
+          class="welcome-lily-img"
+          width="420"
+          height="420"
+        >
+      </div>
+
+      <p class="eyebrow">A Birthday Sanctuary</p>
+      <h1 class="welcome-title">A Garden of Lilies</h1>
+      <p class="welcome-subtitle">For my favourite flower, Arundathi.</p>
+
+      <button type="button" class="btn-garden-enter" id="enter-garden-btn">
+        <span class="btn-garden-enter__text">Enter My Little Garden</span>
+        <svg class="btn-garden-enter__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <p class="welcome-note">
+        “Some gardens are beautiful because of their flowers. Mine is beautiful because of you.”
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <nav class="garden-nav" aria-label="Primary Garden Navigation">
+      <a href="#hero" class="nav-brand">
+        <svg class="nav-brand__lily" viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+          <path d="M16 4c2.4 6 2 11 0 14.5C14 15 13.6 10 16 4z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+          <path d="M16 18.5c-5-2.5-10.5-1.5-12.5 2.5 5 1.8 9.2 1 12.5-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+          <path d="M16 18.5c5-2.5 10.5-1.5 12.5 2.5-5 1.8-9.2 1-12.5-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+          <path d="M16 19.5c-3.8 4-5.2 8.5-2.4 10.5 3-2.3 3.7-6.3 2.4-10.5z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.1"/>
+          <path d="M16 19.5c3.8 4 5.2 8.5 2.4 10.5-3-2.3-3.7-6.3-2.4-10.5z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.1"/>
+          <circle cx="16" cy="18.5" r="1.5" fill="#D8B878"/>
+        </svg>
+        <span>For Arundathi</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#memories" class="nav-link">Memories</a></li>
+        <li><a href="#reasons" class="nav-link">Reasons</a></li>
+        <li><a href="#letter" class="nav-link">My Letter</a></li>
+        <li><a href="#surprises" class="nav-link">Surprises</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN GARDEN CONTENT
+       ========================================================= -->
+  <main id="main-content" class="garden-main" tabindex="-1">
+
+    <!-- =======================================================
+         SECTION 2: THE BIRTHDAY HERO
+         ======================================================= -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-glow hero-glow--left"></div>
+        <div class="hero-glow hero-glow--right"></div>
+        <!-- Delicate corner botanical line art -->
+        <svg class="hero-corner-vine hero-corner-vine--left" viewBox="0 0 240 320" fill="none">
+          <path d="M12 308C34 235 88 188 122 118c18-36 22-72 44-98" stroke="#A8B6A0" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+          <path d="M68 206c-22-14-42-10-50 4 19 10 38 7 50-4z" fill="#A8B6A0" fill-opacity="0.22" stroke="#A8B6A0" stroke-width="1.1"/>
+          <path d="M105 148c24-14 45-8 52 8-20 8-39 4-52-8z" fill="#A8B6A0" fill-opacity="0.22" stroke="#A8B6A0" stroke-width="1.1"/>
+          <path d="M138 82c-18-18-36-18-46-6 14 14 31 15 46 6z" fill="#F5DDE2" fill-opacity="0.55" stroke="#D89AA7" stroke-width="1.1"/>
+        </svg>
+        <svg class="hero-corner-vine hero-corner-vine--right" viewBox="0 0 240 320" fill="none">
+          <path d="M228 308C206 235 152 188 118 118c-18-36-22-72-44-98" stroke="#A8B6A0" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+          <path d="M172 206c22-14 42-10 50 4-19 10-38 7-50-4z" fill="#A8B6A0" fill-opacity="0.22" stroke="#A8B6A0" stroke-width="1.1"/>
+          <path d="M135 148c-24-14-45-8-52 8 20 8 39 4 52-8z" fill="#A8B6A0" fill-opacity="0.22" stroke="#A8B6A0" stroke-width="1.1"/>
+          <path d="M102 82c18-18 36-18 46-6-14 14-31 15-46 6z" fill="#F5DDE2" fill-opacity="0.55" stroke="#D89AA7" stroke-width="1.1"/>
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <p class="hero-date-tag">In Full Bloom · Just For You</p>
+          <div class="hero-name-crest" aria-label="Arundathi">
+            <span class="hero-name-watermark" aria-hidden="true">Arundathi</span>
+            <h2 class="hero-title" id="hero-heading">Happy Birthday, My Lily!</h2>
+          </div>
+          <p class="hero-her-name">Arundathi</p>
+          <p class="hero-subtitle">
+            To the girl who makes even the most ordinary days feel extraordinary.
+          </p>
+        </div>
+
+        <div class="hero-illustration reveal" data-reveal-delay="150">
+          <div class="hero-medallion">
+            <div class="hero-medallion__ring" aria-hidden="true"></div>
+            <img
+              src="assets/images/lily-decoration.png"
+              alt="A delicate watercolor bouquet of white lilies and blush buds"
+              class="hero-lily-img"
+              width="480"
+              height="480"
+            >
+          </div>
+        </div>
+      </div>
+
+      <a href="#memories" class="scroll-indicator" aria-label="Scroll down to Our Little Garden of Memories">
+        <span class="scroll-indicator__text">There's a little something I made for you...</span>
+        <span class="scroll-indicator__stem" aria-hidden="true">
+          <svg viewBox="0 0 24 36" width="20" height="30" fill="none">
+            <path d="M12 2v28M6 24l6 7 6-7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+        <circle cx="136" cy="18" r="2" fill="#A8B6A0" opacity="0.7"/>
+        <circle cx="184" cy="18" r="2" fill="#A8B6A0" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         SECTION 3: OUR LITTLE GARDEN OF MEMORIES
+         ======================================================= -->
+    <section class="memories-section" id="memories" aria-labelledby="memories-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Pressed Between Pages</p>
+          <h2 class="section-title" id="memories-heading">Our Little Garden of Memories</h2>
+          <p class="section-intro">
+            Ten little moments I carry close to my heart—each one a flower that bloomed just because you were there.
+          </p>
+        </header>
+
+        <!-- Gallery dynamically populated from script.js (EXACTLY 10 photo slots) -->
+        <div class="memories-gallery" id="memories-gallery" role="list" aria-label="Ten cherished memories with Arundathi">
+          <!-- Populated cleanly by script.js so data & captions stay exact -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         SECTION 4: A LITTLE GARDEN OF REASONS
+         ======================================================= -->
+    <section class="reasons-section" id="reasons" aria-labelledby="reasons-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Notes Tucked Among the Leaves</p>
+          <h2 class="section-title" id="reasons-heading">Things I Love About You</h2>
+          <p class="section-intro">
+            If I tried to write down every reason, this garden would never end. Here are a few that cross my mind every single day.
+          </p>
+        </header>
+
+        <div class="reasons-garden" id="reasons-garden">
+          <!-- Populated by script.js with handwritten note cards & animated botanical SVG motifs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         SECTION 5: A LETTER FOR MY LILY
+         ======================================================= -->
+    <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Sealed With Warmth</p>
+          <h2 class="section-title" id="letter-heading">A Letter For My Lily</h2>
+          <p class="letter-prompt">There's something I wanted to tell you...</p>
+        </header>
+
+        <div class="envelope-stage reveal" id="envelope-stage">
+          <!-- Interactive Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-shadow" aria-hidden="true"></div>
+
+            <div class="envelope" id="envelope" aria-live="polite">
+              <div class="envelope-back" aria-hidden="true"></div>
+
+              <!-- Emerging Letter Sheet inside envelope -->
+              <article class="letter-paper" id="letter-paper" aria-hidden="true">
+                <div class="letter-paper__inner">
+                  <div class="letter-paper__header">
+                    <svg class="letter-paper__lily" viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+                      <path d="M24 6c3.5 9 3 16 0 21-3-5-3.5-12 0-21z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.4"/>
+                      <path d="M24 27c-8-4-16-2-19 4 7.5 3 14 1.5 19-4z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.4"/>
+                      <path d="M24 27c8-4 16-2 19 4-7.5 3-14 1.5-19-4z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.4"/>
+                      <path d="M24 28c-5.5 6-7.5 12-3.5 15 4.5-3 5.5-8.5 3.5-15z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.3"/>
+                      <path d="M24 28c5.5 6 7.5 12 3.5 15-4.5-3-5.5-8.5-3.5-15z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.3"/>
+                      <circle cx="24" cy="27" r="2.2" fill="#D8B878"/>
+                    </svg>
+                    <span class="letter-paper__tag">To Arundathi</span>
+                  </div>
+
+                  <!-- Letter body injected from GARDEN_CONFIG.letter in script.js -->
+                  <div class="letter-paper__body" id="letter-body"></div>
+
+                  <div class="letter-paper__footer">
+                    <button type="button" class="btn-letter-fold" id="close-letter-btn">
+                      Fold Back Into Envelope
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Envelope Front Flaps -->
+              <div class="envelope-pocket" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+
+              <!-- Wax Seal -->
+              <button
+                type="button"
+                class="wax-seal"
+                id="wax-seal-btn"
+                aria-label="Break wax seal and open your letter"
+              >
+                <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+                  <circle cx="32" cy="32" r="27" fill="#D89AA7"/>
+                  <circle cx="32" cy="32" r="21" fill="none" stroke="#FFF9F2" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <path d="M32 18c2.2 5.2 1.8 9.2 0 12.2-1.8-3-2.2-7 0-12.2z" fill="#FFF9F2"/>
+                  <path d="M32 30.2c-4.5-2-9-1-10.8 2.2 4.2 1.5 7.8.8 10.8-2.2z" fill="#FFF9F2"/>
+                  <path d="M32 30.2c4.5-2 9-1 10.8 2.2-4.2 1.5-7.8.8-10.8-2.2z" fill="#FFF9F2"/>
+                  <circle cx="32" cy="30.2" r="1.6" fill="#D8B878"/>
+                </svg>
+              </button>
+
+              <p class="envelope-address" aria-hidden="true">For Arundathi</p>
+            </div>
+          </div>
+
+          <div class="letter-cta-wrap">
+            <button
+              type="button"
+              class="btn-primary-romantic"
+              id="open-letter-btn"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+            >
+              Open Your Letter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Section Divider -->
+    <div class="botanical-divider" aria-hidden="true">
+      <svg viewBox="0 0 320 36" width="320" height="36" fill="none">
+        <path d="M10 18h118M192 18h118" stroke="#D8B878" stroke-width="1" stroke-opacity="0.65"/>
+        <path d="M160 6c3 6 2.5 11 0 14-2.5-3-3-8 0-14z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c-6-2.5-11-1.2-13 2.5 5 1.8 9.5 1 13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <path d="M160 20c6-2.5 11-1.2 13 2.5-5 1.8-9.5 1-13-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="1.8" fill="#D8B878"/>
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         SECTION 6: LITTLE BIRTHDAY SURPRISES
+         ======================================================= -->
+    <section class="surprises-section" id="surprises" aria-labelledby="surprises-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Hidden Among the Petals</p>
+          <h2 class="section-title" id="surprises-heading">Little Birthday Surprises</h2>
+          <p class="section-intro">
+            Three small keepsakes waiting to be opened whenever you smile. Tap each one to reveal what is tucked inside.
+          </p>
+        </header>
+
+        <div class="surprises-grid">
+          <!-- Surprise Card 1: 3D Keepsake Flip -->
+          <div class="surprise-slot reveal" data-reveal-delay="0">
+            <button
+              type="button"
+              class="surprise-card surprise-card--flip"
+              id="surprise-1"
+              aria-expanded="false"
+            >
+              <span class="surprise-flip-inner">
+                <span class="surprise-face surprise-face--front">
+                  <span class="surprise-badge">Surprise I</span>
+                  <svg class="surprise-icon" viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+                    <path d="M24 8c3 7.5 2.5 13 0 17.5-2.5-4.5-3-10 0-17.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                    <path d="M24 25.5c-6.5-3.2-13.5-1.5-16 3.2 6.5 2.4 12 1.2 16-3.2z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                    <path d="M24 25.5c6.5-3.2 13.5-1.5 16 3.2-6.5 2.4-12 1.2-16-3.2z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.5"/>
+                    <circle cx="24" cy="25.5" r="2.2" fill="#D8B878"/>
+                    <path d="M24 30v10" stroke="#A8B6A0" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="surprise-title">A Little Reminder</span>
+                  <span class="surprise-hint">Tap to turn over</span>
+                </span>
+                <span class="surprise-face surprise-face--back">
+                  <span class="surprise-quote-mark" aria-hidden="true">“</span>
+                  <span class="surprise-message">You are loved more than you know. Never forget that.</span>
+                  <span class="surprise-close-hint">Tap to close</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Surprise Card 2: Blooming Petals Unfold -->
+          <div class="surprise-slot reveal" data-reveal-delay="120">
+            <button
+              type="button"
+              class="surprise-card surprise-card--bloom"
+              id="surprise-2"
+              aria-expanded="false"
+            >
+              <span class="surprise-bloom-stage">
+                <span class="surprise-bloom-reveal">
+                  <span class="surprise-quote-mark" aria-hidden="true">“</span>
+                  <span class="surprise-message">May every flower you plant in life bloom into something beautiful.</span>
+                  <span class="surprise-close-hint">Tap to fold petals</span>
+                </span>
+
+                <span class="surprise-petal-doors" aria-hidden="true">
+                  <span class="petal-door petal-door--left"></span>
+                  <span class="petal-door petal-door--right"></span>
+                </span>
+
+                <span class="surprise-bloom-cover">
+                  <span class="surprise-badge">Surprise II</span>
+                  <svg class="surprise-icon" viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="15" stroke="#D8B878" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <path d="M24 12c2.5 5.5 2 9.5 0 12.5-2-3-2.5-7 0-12.5z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.4"/>
+                    <path d="M24 24.5c-5-2.5-10.5-1.2-12.5 2.5 5 1.8 9 1 12.5-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.4"/>
+                    <path d="M24 24.5c5-2.5 10.5-1.2 12.5 2.5-5 1.8-9 1-12.5-2.5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.4"/>
+                    <circle cx="24" cy="24.5" r="2" fill="#D8B878"/>
+                  </svg>
+                  <span class="surprise-title">A Wish for You</span>
+                  <span class="surprise-hint">Tap to watch it bloom</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Surprise Card 3: Satin Ribbon Curtain Lift -->
+          <div class="surprise-slot reveal" data-reveal-delay="240">
+            <button
+              type="button"
+              class="surprise-card surprise-card--ribbon"
+              id="surprise-3"
+              aria-expanded="false"
+            >
+              <span class="surprise-ribbon-stage">
+                <span class="surprise-ribbon-reveal">
+                  <span class="surprise-quote-mark" aria-hidden="true">“</span>
+                  <span class="surprise-message">This is just one of the many beautiful chapters I hope we get to write together.</span>
+                  <span class="surprise-close-hint">Tap to tie ribbon</span>
+                </span>
+
+                <span class="surprise-ribbon-curtain">
+                  <span class="ribbon-sash" aria-hidden="true"></span>
+                  <span class="surprise-badge">Surprise III</span>
+                  <svg class="surprise-icon" viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+                    <path d="M12 31c6-6 18-6 24 0" stroke="#A8B6A0" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M17 26c0-5 3.5-9 7-13 3.5 4 7 8 7 13" fill="#F5DDE2" fill-opacity="0.5" stroke="#D89AA7" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="24" cy="24" r="2.2" fill="#D8B878"/>
+                  </svg>
+                  <span class="surprise-title">One More Adventure?</span>
+                  <span class="surprise-hint">Tap to untie ribbon</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7: OUR NEXT CHAPTER
+         ======================================================= -->
+    <section class="next-chapter-section" id="next-chapter" aria-labelledby="next-chapter-heading">
+      <div class="next-chapter-bg" aria-hidden="true">
+        <div class="sunbeam sunbeam--one"></div>
+        <div class="sunbeam sunbeam--two"></div>
+      </div>
+
+      <div class="container next-chapter-container">
+        <div class="next-chapter-content reveal">
+          <p class="section-eyebrow">Sunlight Ahead</p>
+          <h2 class="section-title" id="next-chapter-heading">The Best Is Yet to Bloom</h2>
+          <p class="next-chapter-text">
+            We already have so many beautiful memories. But something tells me our favourite ones are still waiting for us.
+          </p>
+        </div>
+
+        <!-- Bespoke Illustration: Two people walking through a white lily garden -->
+        <figure class="garden-walk-figure reveal" data-reveal-delay="140">
+          <svg class="garden-walk-svg" viewBox="0 0 640 300" fill="none" role="img" aria-label="Illustration of two people walking hand in hand along a garden path surrounded by white lilies">
+            <defs>
+              <radialGradient id="gardenSun" cx="50%" cy="32%" r="55%">
+                <stop offset="0%" stop-color="#FFF9F2" stop-opacity="1"/>
+                <stop offset="50%" stop-color="#F5DDE2" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#FFF9F2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gardenPath" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F5DDE2" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#D8B878" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Warm sunlight sky glow -->
+            <ellipse cx="320" cy="115" rx="250" ry="110" fill="url(#gardenSun)"/>
+            <circle cx="320" cy="96" r="42" fill="#FFFFFF" fill-opacity="0.72"/>
+            <circle cx="320" cy="96" r="56" stroke="#D8B878" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 5"/>
+
+            <!-- Soft rolling garden hills -->
+            <path d="M0 245 Q160 195 320 220 T640 232 L640 300 L0 300 Z" fill="#A8B6A0" fill-opacity="0.18"/>
+            <path d="M0 262 Q180 225 360 250 T640 252 L640 300 L0 300 Z" fill="#A8B6A0" fill-opacity="0.24"/>
+
+            <!-- Winding garden path -->
+            <path d="M298 214 C290 240 260 272 225 300 L415 300 C376 270 344 238 336 214 Z" fill="url(#gardenPath)"/>
+
+            <!-- Two people walking hand-in-hand (elegant romantic silhouettes) -->
+            <g class="couple-walking" stroke="#51433F" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Person 1 (left) -->
+              <circle cx="298" cy="136" r="10.5" fill="#51433F" fill-opacity="0.88" stroke="none"/>
+              <path d="M290 151c4-3 12-3 16 0l5 32c-2 2-12 2-18 0l-3-32z" fill="#51433F" fill-opacity="0.86" stroke="none"/>
+              <path d="M294 182l-3 36M303 182l4 36" stroke-width="3.2" stroke-opacity="0.86"/>
+              <!-- Holding hands -->
+              <path d="M306 160c5 8 10 12 15 12" stroke-width="2.4" stroke-opacity="0.86"/>
+              <path d="M291 157c-4 10-5 16-3 21" stroke-width="2.2" stroke-opacity="0.8"/>
+
+              <!-- Person 2 (right - Arundathi, flowing dress & hair) -->
+              <circle cx="337" cy="141" r="9.8" fill="#51433F" fill-opacity="0.88" stroke="none"/>
+              <path d="M332 135c-5 2-8 9-6 17" stroke-width="2.8" stroke-opacity="0.72"/>
+              <path d="M329 154c4-2.5 11-2.5 15 0l10 42c-9 4-23 4-31 0l6-42z" fill="#D89AA7" fill-opacity="0.78" stroke="#51433F" stroke-width="1.2" stroke-opacity="0.5"/>
+              <path d="M333 196l-2 22M341 196l3 22" stroke-width="2.6" stroke-opacity="0.82"/>
+              <path d="M329 160c-3 7-6 12-8 12" stroke-width="2.2" stroke-opacity="0.86"/>
+            </g>
+
+            <!-- Foreground & flanking white lilies -->
+            <!-- Left lily cluster -->
+            <g transform="translate(88, 178)">
+              <path d="M40 112 C42 75 34 45 28 24" stroke="#A8B6A0" stroke-width="2" stroke-linecap="round"/>
+              <path d="M38 78 C20 66 8 70 4 82 C18 88 30 85 38 78Z" fill="#A8B6A0" fill-opacity="0.45"/>
+              <path d="M36 62 C52 50 64 54 68 65 C54 71 42 68 36 62Z" fill="#A8B6A0" fill-opacity="0.45"/>
+              <path d="M28 8 C32 18 31 26 28 30 C25 26 24 18 28 8Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <path d="M28 30 C18 25 10 27 8 33 C16 36 22 34 28 30Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <path d="M28 30 C38 25 46 27 48 33 C40 36 34 34 28 30Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <circle cx="28" cy="30" r="2.2" fill="#D8B878"/>
+            </g>
+
+            <g transform="translate(152, 204)">
+              <path d="M24 88 C26 62 24 38 24 20" stroke="#A8B6A0" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M24 6 C27 14 26 20 24 23 C22 20 21 14 24 6Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+              <path d="M24 23 C16 19 10 21 8 26 C15 28 20 27 24 23Z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.2"/>
+              <path d="M24 23 C32 19 38 21 40 26 C33 28 28 27 24 23Z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.2"/>
+              <circle cx="24" cy="23" r="1.8" fill="#D8B878"/>
+            </g>
+
+            <!-- Right lily cluster -->
+            <g transform="translate(476, 174)">
+              <path d="M36 116 C34 80 42 50 48 26" stroke="#A8B6A0" stroke-width="2" stroke-linecap="round"/>
+              <path d="M38 78 C56 66 68 70 72 82 C58 88 46 85 38 78Z" fill="#A8B6A0" fill-opacity="0.45"/>
+              <path d="M40 62 C24 50 12 54 8 65 C22 71 34 68 40 62Z" fill="#A8B6A0" fill-opacity="0.45"/>
+              <path d="M48 8 C52 18 51 26 48 30 C45 26 44 18 48 8Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <path d="M48 30 C38 25 30 27 28 33 C36 36 42 34 48 30Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <path d="M48 30 C58 25 66 27 68 33 C60 36 54 34 48 30Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.3"/>
+              <circle cx="48" cy="30" r="2.2" fill="#D8B878"/>
+            </g>
+
+            <g transform="translate(432, 206)">
+              <path d="M24 86 C22 60 24 38 24 20" stroke="#A8B6A0" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M24 6 C27 14 26 20 24 23 C22 20 21 14 24 6Z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.2"/>
+              <path d="M24 23 C16 19 10 21 8 26 C15 28 20 27 24 23Z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.2"/>
+              <path d="M24 23 C32 19 38 21 40 26 C33 28 28 27 24 23Z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.2"/>
+              <circle cx="24" cy="23" r="1.8" fill="#D8B878"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 8: FINAL BIRTHDAY MESSAGE
+         ======================================================= -->
+    <footer class="closing-section" id="closing" aria-labelledby="closing-heading">
+      <div class="container closing-container">
+        <div class="closing-lily-wrap reveal">
+          <img
+            src="assets/images/lily-decoration.png"
+            alt="White lilies in full bloom"
+            class="closing-lily-img"
+            width="280"
+            height="280"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="closing-copy reveal" data-reveal-delay="120">
+          <h2 class="closing-title" id="closing-heading">Happy Birthday, My Lily.</h2>
+          <p class="closing-quote">
+            Of all the flowers in the garden, my favourite will always be you.
+          </p>
+          <p class="closing-signature">Forever my prettiest flower.</p>
+        </div>
+
+        <div class="closing-dedication reveal" data-reveal-delay="220">
+          <span class="dedication-text">Made with love, just for Arundathi.</span>
+          <span class="dedication-bloom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 20.5s-7-4.5-9-8.8C1.5 8.5 3.8 5 7.2 5c2 0 3.7 1.1 4.8 2.7C13.1 6.1 14.8 5 16.8 5 20.2 5 22.5 8.5 21 11.7c-2 4.3-9 8.8-9 8.8z" fill="#D89AA7"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FLOATING MUSIC PLAYER (assets/music/our-song.mp3)
+       ========================================================= -->
+  <aside class="music-player" id="music-player" aria-label="Garden music player">
+    <audio id="garden-audio" preload="metadata">
+      <source src="assets/music/our-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-player__card" id="music-player-card">
+      <button
+        type="button"
+        class="music-play-btn"
+        id="music-play-btn"
+        aria-label="Play garden music"
+        aria-pressed="false"
+      >
+        <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l10.5-6.5L8 5.5z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/>
+        </svg>
+      </button>
+
+      <div class="music-meta">
+        <span class="music-caption" id="music-caption">A little music for our little garden.</span>
+        <div class="music-volume-row" id="music-volume-row">
+          <button type="button" class="music-mute-btn" id="music-mute-btn" aria-label="Mute music" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+              <path class="vol-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <label class="sr-only" for="music-volume">Music volume</label>
+          <input
+            type="range"
+            id="music-volume"
+            class="music-volume-slider"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.65"
+          >
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       BACK TO TOP BUTTON
+       ========================================================= -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top of garden"
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       NATIVE LIGHTBOX DIALOG FOR MEMORIES GALLERY
+       ========================================================= -->
+  <dialog class="memory-lightbox" id="memory-lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close memory viewer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous memory">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure" id="lightbox-figure">
+          <div class="lightbox-media-wrap" id="lightbox-media-wrap">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-placeholder" id="lightbox-placeholder" hidden>
+              <svg class="lightbox-placeholder__lily" viewBox="0 0 80 80" width="76" height="76" fill="none" aria-hidden="true">
+                <path d="M40 12c5.5 14 4.5 24 0 31-4.5-7-5.5-17 0-31z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.6"/>
+                <path d="M40 43c-11-5.5-22-3-26 5 10 4.2 19 2 26-5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.6"/>
+                <path d="M40 43c11-5.5 22-3 26 5-10 4.2-19 2-26-5z" fill="#FFFFFF" stroke="#D89AA7" stroke-width="1.6"/>
+                <path d="M40 45c-8 8.5-11 18-5 23 6.5-4.5 8-13 5-23z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.5"/>
+                <path d="M40 45c8 8.5 11 18 5 23-6.5-4.5-8-13-5-23z" fill="#F5DDE2" stroke="#D89AA7" stroke-width="1.5"/>
+                <circle cx="40" cy="43" r="3.2" fill="#D8B878"/>
+              </svg>
+              <p class="lightbox-placeholder__label" id="lightbox-placeholder-label">Memory waiting in bloom</p>
+              <p class="lightbox-placeholder__file" id="lightbox-placeholder-file"></p>
+            </div>
+          </div>
+
+          <figcaption class="lightbox-details">
+            <span class="lightbox-counter" id="lightbox-counter">01 / 10</span>
+            <h3 class="lightbox-caption" id="lightbox-caption"></h3>
+            <p class="lightbox-subtitle" id="lightbox-subtitle"></p>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next memory">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
