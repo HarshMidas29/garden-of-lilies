@@ -7,6 +7,20 @@
   <meta name="theme-color" content="#FFF9F2">
   <title>A Garden of Lilies for My Lily</title>
 
+  <!-- DARK MODE: apply saved/system theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('garden-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#1B1618' : '#FFF9F2');
+    })();
+  </script>
+
   <!-- Google Fonts with graceful local serif/script/sans fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +30,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF9F2' stroke='%23D8B878' stroke-width='2'/%3E%3Cpath d='M32 10c4 10 3 18 0 23-3-5-4-13 0-23z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 33c-8-4-17-3-21 3 8 3 15 2 21-3z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 33c8-4 17-3 21 3-8 3-15 2-21-3z' fill='%23FFFFFF' stroke='%23D89AA7' stroke-width='1.5'/%3E%3Cpath d='M32 34c-6 6-9 14-5 19 5-4 7-11 5-19z' fill='%23F5DDE2' stroke='%23D89AA7' stroke-width='1.4'/%3E%3Cpath d='M32 34c6 6 9 14 5 19-5-4-7-11-5-19z' fill='%23F5DDE2' stroke='%23D89AA7' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='33' r='2.5' fill='%23D8B878'/%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="style.css">
+  <!-- DARK MODE styles (must load after style.css) -->
+  <link rel="stylesheet" href="dark-mode.css">
 </head>
 <body class="is-gated">
   <!-- Skip link for keyboard accessibility -->
@@ -37,6 +53,17 @@
     </div>
 
     <div class="welcome-card">
+      <!-- DARK MODE TOGGLE (welcome screen) -->
+      <button type="button" class="theme-toggle theme-toggle--gate" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+
       <div class="welcome-botanical" aria-hidden="true">
         <div class="welcome-halo"></div>
         <img
@@ -100,6 +127,18 @@
         <li><a href="#reasons" class="nav-link">Reasons</a></li>
         <li><a href="#letter" class="nav-link">My Letter</a></li>
         <li><a href="#surprises" class="nav-link">Surprises</a></li>
+        <!-- DARK MODE TOGGLE -->
+        <li class="nav-theme-item">
+          <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
@@ -963,5 +1002,48 @@
   </dialog>
 
   <script src="script.js"></script>
+
+  <!-- DARK MODE TOGGLE LOGIC (standalone, so script.js stays untouched) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('.theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!buttons.length) return;
+
+      function apply(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        var isDark = theme === 'dark';
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        });
+        if (meta) meta.setAttribute('content', isDark ? '#1B1618' : '#FFF9F2');
+        if (persist) {
+          try { localStorage.setItem('garden-theme', theme); } catch (e) {}
+        }
+      }
+
+      apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+      });
+
+      // Follow the device setting live, unless she has picked a theme herself
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem('garden-theme'); } catch (err) {}
+          if (!saved) apply(e.matches ? 'dark' : 'light', false);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+    })();
+  </script>
 </body>
 </html>
