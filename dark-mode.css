@@ -1,0 +1,338 @@
+/* ==========================================================================
+   DARK MODE — A Garden of Lilies for My Lily
+   Loads AFTER style.css. Only active when <html data-theme="dark">.
+   Light mode is completely untouched.
+
+   Strategy: remap the palette variables from style.css (so every rule that
+   uses var(--brown), var(--ivory), etc. flips automatically), then override
+   the hard-coded whites/creams one by one.
+   ========================================================================== */
+
+/* ---------- Theme toggle button (both themes) ---------- */
+.nav-theme-item { display: flex; align-items: center; list-style: none; }
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 184, 120, 0.55);
+  background: rgba(255, 255, 255, 0.6);
+  color: #51433F;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .35s ease;
+}
+.theme-toggle:hover { transform: rotate(14deg) scale(1.06); }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+
+/* Toggle placed on the welcome card (the nav is hidden until she enters) */
+.theme-toggle--gate {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+}
+
+/* ---------- Palette remap ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ivory: #1B1618;
+  --ivory-deep: #241C20;
+  --blush: #4A3540;
+  --blush-soft: #2F2429;
+  --dusty-rose: #D89AA7;
+  --dusty-rose-deep: #E6AEBB;
+  --lily-white: #2A2124;
+  --sage: #A8B6A0;
+  --sage-soft: #28302A;
+  --brown: #F3E9E4;
+  --brown-soft: #CDBDB7;
+  --brown-muted: #A99893;
+  --gold: #D8B878;
+  --gold-soft: #8C7748;
+
+  --shadow-soft: 0 12px 35px -10px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 18px 44px -14px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 10px 30px rgba(216, 154, 167, 0.25);
+
+  --dm-surface: #2A2124;
+  --dm-surface-2: #342A2E;
+  --dm-line: rgba(216, 184, 120, 0.3);
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: rgba(42, 33, 36, 0.85);
+  color: #E0C48A;
+  border-color: rgba(216, 184, 120, 0.4);
+}
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+body { transition: background-color .4s ease, color .4s ease; }
+html[data-theme="dark"] body::before { opacity: 0.05; }
+html[data-theme="dark"] ::selection { background: rgba(230, 174, 187, 0.35); color: #fff; }
+
+/* ---------- 1. Welcome gate ---------- */
+html[data-theme="dark"] .welcome-gate {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(216, 154, 167, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(216, 184, 120, 0.1) 0%, transparent 46%),
+    radial-gradient(circle at 50% 50%, #2D2327 0%, #1B1618 70%);
+}
+html[data-theme="dark"] .sunlight-orb { opacity: 0.22; }
+html[data-theme="dark"] .welcome-card {
+  background: rgba(42, 33, 36, 0.78);
+  border-color: var(--dm-line);
+}
+html[data-theme="dark"] .welcome-card::after { border-color: rgba(216, 154, 167, 0.22); }
+html[data-theme="dark"] .welcome-halo {
+  background: radial-gradient(circle, rgba(216, 154, 167, 0.28) 0%, rgba(27, 22, 24, 0) 72%);
+}
+html[data-theme="dark"] .btn-garden-enter,
+html[data-theme="dark"] .btn-primary-romantic {
+  background: linear-gradient(135deg, #4A3540 0%, #6A4A57 100%);
+  color: #F3E9E4;
+  border-color: rgba(216, 184, 120, 0.55);
+}
+html[data-theme="dark"] .btn-garden-enter { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6); }
+
+/* Lily artwork: it relies on mix-blend-mode: multiply against a light page,
+   which would turn the white petals muddy on dark. Show it as a lit cameo. */
+html[data-theme="dark"] .welcome-lily-img,
+html[data-theme="dark"] .hero-lily-img,
+html[data-theme="dark"] .closing-lily-img {
+  mix-blend-mode: normal;
+  background: #FFF9F2;
+  filter: brightness(0.96) drop-shadow(0 8px 26px rgba(216, 154, 167, 0.22));
+}
+
+/* ---------- Navigation ---------- */
+html[data-theme="dark"] .garden-nav {
+  background: rgba(27, 22, 24, 0.82);
+  border-color: var(--dm-line);
+  box-shadow: 0 8px 26px -10px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 680px) {
+  html[data-theme="dark"] .nav-links {
+    background: rgba(36, 28, 32, 0.98);
+    border-color: var(--dm-line);
+  }
+}
+
+/* ---------- 2. Hero ---------- */
+html[data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(216, 154, 167, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(216, 184, 120, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #1B1618 0%, #1F191B 100%);
+}
+html[data-theme="dark"] .hero-glow--left { background: rgba(216, 154, 167, 0.14); }
+html[data-theme="dark"] .hero-glow--right { background: rgba(168, 182, 160, 0.1); }
+html[data-theme="dark"] .hero-corner-vine { opacity: 0.55; }
+html[data-theme="dark"] .hero-date-tag {
+  background: rgba(42, 33, 36, 0.7);
+  border-color: rgba(216, 184, 120, 0.4);
+}
+html[data-theme="dark"] .hero-name-watermark { color: rgba(216, 154, 167, 0.14); }
+html[data-theme="dark"] .hero-medallion {
+  background: radial-gradient(circle at center, #3A2D33 45%, rgba(74, 53, 64, 0.45) 100%);
+}
+
+/* ---------- 3. Memories ---------- */
+html[data-theme="dark"] .memory-card { border-color: rgba(216, 184, 120, 0.25); }
+html[data-theme="dark"] .memory-card--polaroid,
+html[data-theme="dark"] .memory-card--cameo,
+html[data-theme="dark"] .memory-card--layered { background: var(--dm-surface); }
+html[data-theme="dark"] .memory-card--postcard { background: linear-gradient(180deg, #2A2124 0%, #251D20 100%); }
+html[data-theme="dark"] .memory-card--matted {
+  background: #251D20;
+  box-shadow: inset 0 0 0 8px #2A2124, inset 0 0 0 9px rgba(216, 184, 120, 0.3), var(--shadow-soft);
+}
+html[data-theme="dark"] .memory-card--milestone { background: linear-gradient(135deg, #2A2124 0%, #33262C 100%); }
+html[data-theme="dark"] .memory-card--linen { background: #261E21; border-color: rgba(168, 182, 160, 0.3); }
+html[data-theme="dark"] .memory-card--finale {
+  background: linear-gradient(145deg, #2A2124 0%, #1F191C 60%, #2F2429 100%);
+}
+html[data-theme="dark"] .memory-card--layered {
+  box-shadow: 10px 10px 0 -2px var(--blush), 10px 10px 0 -1px rgba(216, 154, 167, 0.3), var(--shadow-soft);
+}
+html[data-theme="dark"] .memory-card--arch.has-photo .memory-media { background: #1F191C; }
+html[data-theme="dark"] .memory-media { background: linear-gradient(145deg, #2A2124 0%, #33262C 100%); }
+html[data-theme="dark"] .memory-card.has-photo .memory-media { background: transparent; }
+html[data-theme="dark"] .memory-img { filter: brightness(0.94); }
+html[data-theme="dark"] .memory-placeholder {
+  background: radial-gradient(circle at 50% 42%, rgba(52, 42, 46, 0.9) 0%, rgba(74, 53, 64, 0.4) 100%);
+  border-color: rgba(216, 154, 167, 0.35);
+}
+html[data-theme="dark"] .memory-placeholder__hint { background: rgba(27, 22, 24, 0.7); }
+html[data-theme="dark"] .memory-expand-pill {
+  background: rgba(27, 22, 24, 0.9);
+  border-color: var(--dm-line);
+}
+html[data-theme="dark"] .memory-card--postcard::after { background: rgba(27, 22, 24, 0.9); }
+
+/* ---------- 4. Reasons ---------- */
+html[data-theme="dark"] .reasons-section {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(216, 154, 167, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 12% 80%, rgba(168, 182, 160, 0.07) 0%, transparent 45%);
+}
+html[data-theme="dark"] .reason-note {
+  background: rgba(42, 33, 36, 0.95);
+  border-color: rgba(216, 184, 120, 0.28);
+}
+html[data-theme="dark"] .reason-note:nth-child(even) {
+  background: linear-gradient(180deg, #2A2124 0%, #33262C 100%);
+}
+html[data-theme="dark"] .reason-note__pin {
+  background: radial-gradient(circle at 35% 35%, #F3E9E4 0%, var(--dusty-rose) 70%);
+}
+
+/* ---------- 5. Letter & envelope ---------- */
+html[data-theme="dark"] .envelope-shadow {
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5) 0%, transparent 72%);
+}
+html[data-theme="dark"] .envelope-back {
+  background: linear-gradient(160deg, #4A3640 0%, #3C2C34 100%);
+  border-color: rgba(216, 154, 167, 0.35);
+}
+html[data-theme="dark"] .envelope-pocket::before { background: linear-gradient(180deg, #4F3A45 0%, #43303A 100%); }
+html[data-theme="dark"] .envelope-pocket::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(216, 154, 167, 0.1) 100%);
+}
+html[data-theme="dark"] .envelope-flap { background: linear-gradient(180deg, #54404B 0%, #46333D 100%); }
+html[data-theme="dark"] .letter-paper {
+  background: linear-gradient(180deg, #2E2529 0%, #292125 100%);
+  border-color: rgba(216, 184, 120, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .envelope.is-open .letter-paper {
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- 6. Surprises ---------- */
+html[data-theme="dark"] .surprise-face--front { background: linear-gradient(155deg, #2A2124 0%, #221A1D 100%); }
+html[data-theme="dark"] .surprise-face--back { background: linear-gradient(155deg, #33262C 0%, #2A2124 100%); }
+html[data-theme="dark"] .surprise-bloom-stage { background: linear-gradient(160deg, #2A2124 0%, #33262C 100%); }
+html[data-theme="dark"] .petal-door { background: linear-gradient(180deg, #3A2D33 0%, #30252B 100%); }
+html[data-theme="dark"] .surprise-ribbon-stage { background: linear-gradient(160deg, #261F22 0%, #28302A 100%); }
+html[data-theme="dark"] .surprise-ribbon-curtain { background: linear-gradient(160deg, #2A2124 0%, #221A1D 100%); }
+html[data-theme="dark"] .surprise-bloom-stage,
+html[data-theme="dark"] .surprise-ribbon-stage,
+html[data-theme="dark"] .surprise-face { border-color: rgba(216, 184, 120, 0.3); }
+
+/* ---------- Wish & candles ---------- */
+html[data-theme="dark"] .wish-section {
+  background: radial-gradient(circle at 50% 42%, rgba(216, 154, 167, 0.1) 0%, rgba(74, 53, 64, 0.15) 52%, transparent 80%);
+}
+html[data-theme="dark"] .wish-stage {
+  background: rgba(42, 33, 36, 0.88);
+  border-color: rgba(216, 184, 120, 0.3);
+}
+/* Keep the candles and cake in their original light colours — they glow nicely on dark */
+html[data-theme="dark"] .candle-wax--rose {
+  background: repeating-linear-gradient(-35deg, #F5DDE2 0 6px, #FFFFFF 6px 12px);
+}
+html[data-theme="dark"] .candle-wax--ivory {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9EFE4 100%);
+}
+html[data-theme="dark"] .candle-wax--gold {
+  background: repeating-linear-gradient(-35deg, #EEDEB9 0 6px, #FFFFFF 6px 12px);
+}
+html[data-theme="dark"] .candle-wick { background: #A99893; }
+html[data-theme="dark"] .candle-flame__glow {
+  background: radial-gradient(circle, rgba(255, 210, 120, 0.8) 0%, rgba(255, 210, 120, 0) 70%);
+}
+html[data-theme="dark"] .candle-smoke {
+  background: radial-gradient(circle, rgba(205, 189, 183, 0.5) 0%, transparent 72%);
+}
+html[data-theme="dark"] .cake-tier--base { background: linear-gradient(180deg, #FAF0F2 0%, #F5DDE2 100%); }
+html[data-theme="dark"] .cake-plaque { color: #51433F; }
+html[data-theme="dark"] .cake-stand__plate,
+html[data-theme="dark"] .cake-stand__foot {
+  background: linear-gradient(90deg, #EEDEB9, #D8B878, #EEDEB9);
+}
+
+/* ---------- Lily patch ---------- */
+html[data-theme="dark"] .patch-card {
+  background: linear-gradient(180deg, #2A2124 0%, #231B1F 100%);
+  border-color: rgba(216, 184, 120, 0.3);
+}
+html[data-theme="dark"] .lily-patch-bed {
+  background: radial-gradient(circle at 50% 35%, #3A2D33 0%, rgba(40, 48, 42, 0.5) 75%, rgba(74, 53, 64, 0.35) 100%);
+  border-color: rgba(168, 182, 160, 0.35);
+}
+html[data-theme="dark"] .patch-tap-cta {
+  background: rgba(27, 22, 24, 0.8);
+  border-color: var(--dm-line);
+}
+html[data-theme="dark"] #bloomHalo stop:nth-child(1) { stop-color: #7A5E6B; }
+html[data-theme="dark"] #bloomHalo stop:nth-child(2) { stop-color: #4A3540; }
+html[data-theme="dark"] #bloomHalo stop:nth-child(3) { stop-color: #2A2124; }
+
+/* ---------- 7. Next chapter ---------- */
+html[data-theme="dark"] .next-chapter-section {
+  background: radial-gradient(circle at 50% 20%, rgba(216, 154, 167, 0.14) 0%, rgba(74, 53, 64, 0.18) 48%, #1B1618 100%);
+}
+html[data-theme="dark"] .sunbeam--one { background: rgba(216, 184, 120, 0.1); }
+html[data-theme="dark"] .sunbeam--two { background: rgba(168, 182, 160, 0.1); }
+html[data-theme="dark"] .garden-walk-svg {
+  background: rgba(42, 33, 36, 0.55);
+  border-color: rgba(216, 184, 120, 0.25);
+}
+html[data-theme="dark"] #gardenSun stop:nth-child(1) { stop-color: #5E4854; }
+html[data-theme="dark"] #gardenSun stop:nth-child(2) { stop-color: #3A2D33; }
+html[data-theme="dark"] #gardenSun stop:nth-child(3) { stop-color: #1B1618; }
+html[data-theme="dark"] .garden-walk-svg circle[cx="320"][cy="96"][fill="#FFFFFF"] {
+  fill: #F3E2C8;
+  fill-opacity: 0.4;
+}
+/* Silhouettes were dark brown; flip to a warm light tone so they stay visible */
+html[data-theme="dark"] .couple-walking { stroke: #EADBD3; }
+html[data-theme="dark"] .couple-walking [fill="#51433F"] { fill: #EADBD3; }
+html[data-theme="dark"] .couple-walking [stroke="#51433F"] { stroke: #EADBD3; }
+
+/* ---------- 8. Closing ---------- */
+html[data-theme="dark"] .closing-section {
+  background: linear-gradient(180deg, #1B1618 0%, #241B20 62%, #2E2026 100%);
+  border-top-color: rgba(216, 184, 120, 0.2);
+}
+html[data-theme="dark"] .closing-dedication { border-top-color: rgba(216, 154, 167, 0.3); }
+
+/* ---------- Music player & back-to-top ---------- */
+html[data-theme="dark"] .music-player__card {
+  background: rgba(42, 33, 36, 0.92);
+  border-color: var(--dm-line);
+}
+html[data-theme="dark"] .music-play-btn {
+  background: linear-gradient(135deg, #4A3540 0%, #6A4A57 100%);
+  border-color: rgba(216, 154, 167, 0.5);
+}
+html[data-theme="dark"] .back-to-top {
+  background: rgba(42, 33, 36, 0.92);
+  border-color: var(--dm-line);
+}
+
+/* ---------- Lightbox ---------- */
+html[data-theme="dark"] .memory-lightbox {
+  border-color: var(--dm-line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+html[data-theme="dark"] .memory-lightbox::backdrop { background: rgba(10, 7, 9, 0.85); }
+html[data-theme="dark"] .lightbox-close,
+html[data-theme="dark"] .lightbox-nav {
+  background: rgba(52, 42, 46, 0.92);
+  border-color: var(--dm-line);
+}
+html[data-theme="dark"] .lightbox-media-wrap {
+  background: linear-gradient(145deg, #2A2124 0%, #33262C 100%);
+  border-color: rgba(216, 184, 120, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-toggle { transition: none; }
+}
